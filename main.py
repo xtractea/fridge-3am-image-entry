@@ -160,6 +160,20 @@ def backdrop(c):
     for x in (196, 532):
         c.rounded(x, 792, 296, 132, 18, (19, 48, 66))
         c.rounded(x + 96, 812, 104, 14, 7, STEEL_DARK)
+    # Wall clock on the top shelf, hands frozen at exactly 3:00.
+    c.circle(512, 262, 58, STEEL_DARK)
+    c.circle(512, 262, 50, CREAM)
+    for dx, dy in ((0, -40), (40, 0), (0, 40), (-40, 0)):
+        c.circle(512 + dx, 262 + dy, 5, INK)
+    c.line(512, 262, 512, 226, 8, INK)   # minute hand: straight up
+    c.line(512, 262, 540, 262, 10, INK)  # hour hand: on the 3
+    c.circle(512, 262, 7, (206, 40, 66))
+    # Cold mist pooling on the main shelf and a few frost sparkles.
+    for x, y, rx in ((300, 730, 130), (560, 724, 160), (760, 732, 120)):
+        c.ellipse(x, y, rx, 13, (64, 116, 134))
+    for x, y in ((238, 196), (806, 214), (372, 452), (700, 430), (512, 392)):
+        c.line(x - 9, y, x + 9, y, 4, (170, 214, 228))
+        c.line(x, y - 9, x, y + 9, 4, (170, 214, 228))
     # Outer frame / door edge.
     c.rect(0, 0, SIZE, 40, (4, 10, 20))
     c.rect(0, 984, SIZE, 40, (4, 10, 20))
@@ -204,15 +218,50 @@ def cheese_chair(c):
         c.circle(x, y, r, (224, 156, 44))
         c.circle(x - 4, y - 5, r * 0.55, (238, 172, 54))
     eyes(c, 404, 640, gap=24, r=16)
+    c.line(366, 612, 392, 604, 7, (160, 104, 30))  # brows up: meeting adjourned
+    c.line(416, 604, 442, 612, 7, (160, 104, 30))
     mouth_o(c, 404, 676, 9)
     # Agenda sheet held up mid-sentence.
-    c.polygon([(478, 596), (548, 616), (536, 700), (466, 680)], WHITE)
+    c.polygon([(478, 556), (548, 576), (536, 660), (466, 640)], WHITE)
     for i in range(4):
-        y = 624 + i * 17
+        y = 584 + i * 17
         c.line(484, y, 532 - i * 6, y + 12, 5, (150, 170, 190))
-    c.line(452, 668, 492, 648, 15, (246, 190, 64))
+    c.line(452, 640, 492, 616, 15, (246, 190, 64))
     c.ellipse(392, 744, 28, 11, INK)
     c.ellipse(486, 744, 28, 11, INK)
+
+
+def pickle_witness(c):
+    """Centre: the pickle, caught mid-wave, saying nothing."""
+    shadow(c, 592, 58)
+    c.rounded(550, 462, 84, 274, 42, (74, 148, 74))
+    c.rounded(550, 462, 30, 274, 15, (96, 172, 92))
+    for x, y in ((574, 512), (606, 560), (578, 640), (612, 688), (592, 486)):
+        c.circle(x, y, 7, (56, 122, 58))
+    eyes(c, 592, 546, gap=21, r=15)
+    mouth_o(c, 592, 582, 8)
+    # One arm frozen mid-wave, the other pointing at the cake.
+    c.line(626, 584, 666, 502, 15, (74, 148, 74))
+    c.circle(670, 496, 13, (96, 172, 92))
+    c.line(556, 622, 512, 656, 15, (74, 148, 74))
+    c.ellipse(574, 744, 24, 10, INK)
+    c.ellipse(614, 744, 24, 10, INK)
+
+
+def egg_bystander(c):
+    """Front centre: the egg, who saw everything and wishes it hadn't."""
+    shadow(c, 500, 48)
+    c.ellipse(500, 684, 44, 56, (252, 248, 238))
+    c.ellipse(484, 662, 16, 26, WHITE)
+    # Hairline crack from the shock.
+    c.line(478, 640, 492, 654, 4, (196, 184, 160))
+    c.line(492, 654, 484, 668, 4, (196, 184, 160))
+    eyes(c, 500, 686, gap=18, r=13)
+    mouth_o(c, 500, 714, 7)
+    c.line(462, 700, 430, 676, 12, (252, 248, 238))
+    c.line(538, 700, 568, 676, 12, (252, 248, 238))
+    c.ellipse(482, 746, 20, 9, INK)
+    c.ellipse(520, 746, 20, 9, INK)
 
 
 def cake_suspect(c):
@@ -228,12 +277,15 @@ def cake_suspect(c):
         y = 566 + (700 - 566) * t
         c.circle(x, y + 10, 17, (255, 244, 230))
     # The bite: three scoops out of the tall corner.
-    for x, y, r in ((628, 600, 30), (652, 578, 24), (620, 638, 22)):
+    for x, y, r in ((628, 602, 25), (650, 582, 19)):
         c.circle(x, y, r, (35, 78, 98))
     # Cherry on top, tilted like a guilty hat.
-    c.line(706, 556, 730, 516, 7, (92, 58, 40))
-    c.circle(700, 566, 27, (206, 40, 66))
-    c.circle(690, 556, 9, (255, 150, 160))
+    c.line(706, 578, 734, 532, 7, (92, 58, 40))
+    c.circle(700, 590, 27, (206, 40, 66))
+    c.circle(690, 580, 9, (255, 150, 160))
+    # One bead of sweat: the act is not holding up.
+    c.ellipse(790, 612, 8, 13, (150, 210, 235))
+    c.polygon([(782, 606), (798, 606), (790, 588)], (150, 210, 235))
     # Eyes sliding sideways toward the bite. Not suspicious at all.
     eyes(c, 726, 656, gap=25, r=16, look=(-6, -2))
     c.line(714, 694, 742, 690, 7, (90, 40, 44))
@@ -250,7 +302,9 @@ def paint():
     c = Canvas()
     backdrop(c)
     milk_guard(c)
+    pickle_witness(c)
     cheese_chair(c)
+    egg_bystander(c)
     cake_suspect(c)
     return c
 
